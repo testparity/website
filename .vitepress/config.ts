@@ -8,6 +8,30 @@ export default defineConfig({
   title: 'Parity',
   description: 'Parity checks that each source file is covered by its own test, not just by the suite. Works with PHP, JavaScript, TypeScript, and Rust coverage reports.',
   cleanUrls: true,
+  sitemap: {
+    hostname: 'https://testparity.com',
+    transformItems: items => items.filter(item => !item.url.endsWith('specs/README')),
+  },
+  transformPageData(page) {
+    if (page.description || page.relativePath === 'index.md') return
+    const [, folder = ''] = page.relativePath.split('/')
+    const topic = folder.replace(/^\d+-/, '').replace(/-/g, ' ')
+    const description = page.relativePath.startsWith('specs/') && !folder.endsWith('.md')
+      ? `${page.title} for the Parity ${topic} specification. Review the expected behavior of the coverage CLI.`
+      : `${page.title} in Parity, the CLI that checks how much of each source file its own tests cover.`
+    return { description }
+  },
+  transformHead({ pageData, description }) {
+    if (pageData.isNotFound) return [['meta', { name: 'robots', content: 'noindex' }]]
+    const path = pageData.relativePath.replace('specs/README.md', 'specs/index.md').replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = new URL(path, 'https://testparity.com/').href
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: path ? pageData.title + ' | Parity' : 'Parity: know which test covers which file' }],
+      ['meta', { property: 'og:description', content: description }],
+    ]
+  },
   srcExclude: ['README.md', 'CLAUDE.md', 'LICENSE', '.claude/**', 'variants/**'],
 
   head: [
@@ -15,8 +39,6 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Spline+Sans+Mono:wght@400..700&display=swap' }],
-    ['meta', { property: 'og:title', content: 'Parity: know which test covers which file' }],
-    ['meta', { property: 'og:description', content: 'Global coverage can pass while a file\'s own test barely touches it. Parity measures the difference and gates it in CI.' }],
     ['meta', { property: 'og:image', content: 'https://testparity.com/brand/testparity-readme-banner.jpg' }],
   ],
 
