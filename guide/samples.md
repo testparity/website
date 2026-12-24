@@ -1,6 +1,6 @@
 # Samples
 
-Each public sample runs a real test suite in a different ecosystem and proves that Parity catches what global coverage hides. The samples are split into individual repositories so each one installs the public Packagist package during CI and proves the release path without private tokens.
+Each public sample runs a real test suite in a different ecosystem and proves that Parity catches what global coverage hides. The samples are split into individual repositories so each one runs the public release during CI without private tokens.
 
 No sample commits coverage results. In CI, every sample runs its native suite, then `parity test` runs each belonging test file in isolation, normalizes the per-test coverage into `.parity/per-test`, and checks it.
 
@@ -26,28 +26,28 @@ Every sample has one weakly owned file and one strongly owned file. In the weak 
 | --- | --- | ---: | ---: | ---: |
 | PHP | `src/Calculator.php` | 80% | 40% | 85.71% |
 | Laravel | `app/Services/InvoiceTotal.php` | 80% | 40% | 85.71% |
-| TypeScript | `src/formatCurrency.ts` | 80% | 44% | 81.48% |
-| AdonisJS | `app/services/user_presenter.ts` | 84% | 44% | 85.19% |
+| TypeScript | `src/formatCurrency.ts` | 77.78% | 48.15% | 80.65% |
+| AdonisJS | `app/services/user_presenter.ts` | 77.78% | 48.15% | 80.65% |
 | Rust | `src/lib.rs` | 80% | 40% | 84.21% |
 | Cargo | `src/lib.rs` | 80% | 40% | 84.21% |
 | PHPUnit | `code/src/InvoiceCalculator.php` | 80% | 40% | 85.71% |
 | Pest | `code/src/Slugger.php` | 80% | 40% | 85.71% |
-| Jest | `code/src/sum.js` | 85.71% | 42.86% | 88.89% |
-| Mocha | `code/src/greeting.js` | 85.71% | 42.86% | 88.89% |
-| Vitest | `code/src/formatCurrency.ts` | 100% | 50% | 100% |
+| Jest | `code/src/sum.js` | 85.71% | 42.86% | 90% |
+| Mocha | `code/src/greeting.js` | 85.71% | 42.86% | 90% |
+| Vitest | `code/src/formatCurrency.ts` | 88.89% | 55.56% | 90.91% |
 
-The Vitest sample is the sharpest case: the project has 100% global coverage, but the belonging test still covers only half of `formatCurrency.ts`.
+Every project passes its 80% global gate, yet at best the belonging test covers 55.56% of the weakly owned file.
 
 Each sample README documents its exact source files, tests, and thresholds.
 
 ## CI Contract
 
-Every sample CI installs Parity from Packagist, removes any stale evidence, and generates fresh per-test coverage:
+Every sample CI removes any stale evidence and runs the [TestParity action](https://github.com/testparity/actions), which downloads the checksum-verified release and generates fresh per-test coverage. To reproduce it locally:
 
 ```bash
-composer global require "testparity/parity:^1.2" --prefer-dist --no-progress --no-interaction
+composer global require testparity/parity
 rm -rf -- .parity
-parity test --config=parity.yaml --format=json --show-tests
+parity test --config=parity.yaml --format=json
 ```
 
 That makes the samples useful as release proof, not just documentation examples.

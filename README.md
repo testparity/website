@@ -8,7 +8,7 @@ VitePress documentation site for Parity, the structural test parity and coverage
 
 ## Prerequisites
 
-- Node.js 20 or newer
+- Node.js 22.12 or newer
 - npm
 
 ## Install
@@ -55,7 +55,7 @@ The production build is written to `.vitepress/dist/`.
 
 - `index.md` is the landing page.
 - `guide/*.md` contains public guide documentation.
-- Canonical product specifications live in the CLI repository at `../parity/specs/`.
+- Canonical product specifications live in the [CLI repository](https://github.com/testparity/cli/tree/main/specs).
 - The specs guide page summarizes the canonical spec set and links the site navigation to the public traceability story.
 
 ## Deployment Notes

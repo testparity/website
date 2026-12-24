@@ -145,9 +145,9 @@ const ledger = [
   { name: 'Pest', runner: 'Pest', file: 'src/Slugger.php', all: 80, own: 40, repo: 'pest-sample' },
   { name: 'Jest', runner: 'Jest', file: 'src/sum.js', all: 85.71, own: 42.86, repo: 'jest-sample' },
   { name: 'Mocha', runner: 'Mocha + NYC', file: 'src/greeting.js', all: 85.71, own: 42.86, repo: 'mocha-sample' },
-  { name: 'Vitest', runner: 'Vitest', file: 'src/formatCurrency.ts', all: 100, own: 50, repo: 'vitest-sample' },
-  { name: 'TypeScript', runner: 'node:test + c8', file: 'src/formatCurrency.ts', all: 80, own: 44, repo: 'typescript-sample' },
-  { name: 'AdonisJS', runner: 'Japa + c8', file: 'app/services/user_presenter.ts', all: 84, own: 44, repo: 'adonisjs-sample' },
+  { name: 'Vitest', runner: 'Vitest', file: 'src/formatCurrency.ts', all: 88.89, own: 55.56, repo: 'vitest-sample' },
+  { name: 'TypeScript', runner: 'node:test + c8', file: 'src/formatCurrency.ts', all: 77.78, own: 48.15, repo: 'typescript-sample' },
+  { name: 'AdonisJS', runner: 'Japa + c8', file: 'app/services/user_presenter.ts', all: 77.78, own: 48.15, repo: 'adonisjs-sample' },
   { name: 'Rust', runner: 'cargo llvm-cov', file: 'src/lib.rs', all: 80, own: 40, repo: 'rust-sample' },
   { name: 'Cargo', runner: 'cargo llvm-cov', file: 'src/lib.rs', all: 80, own: 40, repo: 'cargo-sample' },
 ]
@@ -208,7 +208,7 @@ async function copyCommand() {
               type="button"
               :id="`tab-${item.id}`"
               :aria-selected="index === active"
-              :aria-controls="`panel-${item.id}`"
+              :aria-controls="index === active ? `panel-${item.id}` : undefined"
               :tabindex="index === active ? 0 : -1"
               @click="active = index"
               @keydown="onTabKey($event, index)"
@@ -283,7 +283,7 @@ async function copyCommand() {
       <div class="section-head">
         <h2 id="ledger-title">The same gap in eleven real projects</h2>
         <p>
-          Each sample passes an 80% global coverage gate. In each one, a single file gets most of its coverage from
+          Each sample passes an 80% global coverage gate. In each one, a single file gets much of its coverage from
           a test that belongs to something else. These numbers come from each repository's CI run of
           <code>parity test</code>.
         </p>
@@ -340,14 +340,14 @@ async function copyCommand() {
         </li>
         <li>
           <h3>Fail the build with a reason</h3>
-          <p>The suite reaches 100%, but <code>formatCurrency.test.ts</code> covers only half of its own file, so the check fails and says which file to fix.</p>
+          <p>The suite covers 88.89% of <code>formatCurrency.ts</code>, but <code>formatCurrency.test.ts</code> covers only 55.56% of its own file, so the check fails and says which file to fix.</p>
           <pre class="fail"><code>formatCurrency.ts
-  Cov    100%
-  Match   50%   N
+  Cov    88.89%
+  Match  55.56%  N
 
-Global                 100.00%  OK
+Global                  90.91%  OK
 Per-file min
-  (matching test only)  50.00%  FAIL</code></pre>
+  (matching test only)  55.56%  FAIL</code></pre>
         </li>
       </ol>
     </section>
@@ -630,7 +630,7 @@ Per-file min
 }
 
 .ln {
-  color: var(--p-faint);
+  color: var(--p-muted);
   text-align: right;
   user-select: none;
 }
@@ -930,12 +930,11 @@ Per-file min
 }
 
 .command code {
-  overflow-x: auto;
   padding: 0;
   background: none;
   color: var(--p-code-ink);
   font-size: 0.92rem;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .command code span {

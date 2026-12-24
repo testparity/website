@@ -1,6 +1,6 @@
 # Changed-line coverage in pull requests
 
-The `parity pr` command and the coding-agent skill require a CLI build that includes them. Until a tagged release ships them, use a checkout of the CLI's default branch, run `composer install` there, and substitute `php /path/to/cli/parity` for `parity` below.
+The `parity pr` command requires CLI v1.3.0 or newer.
 
 Run from the project directory containing `parity.yaml`:
 

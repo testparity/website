@@ -1,6 +1,6 @@
 # Installation
 
-Parity is distributed as a Composer package and can also be built as a PHAR for manual deployment.
+Parity is distributed as a Composer package and as a PHAR.
 
 ## Requirements
 
@@ -17,14 +17,13 @@ parity --version
 
 Make sure Composer's global bin directory is on your `PATH`.
 
-## Manual PHAR Build
+## PHAR
 
-From the `parity/` package:
+Each [GitHub release](https://github.com/testparity/cli/releases) includes `parity.phar` and its SHA-256 checksum. Download both, then verify the file before running it:
 
 ```bash
-composer install
-./vendor/bin/box compile --no-interaction
+curl -fLO https://github.com/testparity/cli/releases/latest/download/parity.phar
+curl -fLO https://github.com/testparity/cli/releases/latest/download/parity.phar.sha256
+sha256sum --check parity.phar.sha256
 php parity.phar --version
 ```
-
-Use the release checklist in `docs/RELEASE.md` before publishing a binary.

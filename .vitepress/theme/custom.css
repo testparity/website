@@ -47,6 +47,7 @@
   --vp-button-brand-hover-text: #ffffff;
 
   --vp-code-color: var(--p-ink);
+  --vp-code-link-color: #066b62;
   --vp-code-bg: rgba(8, 23, 54, 0.06);
   --vp-code-block-bg: #eef2f6;
 
@@ -89,6 +90,7 @@
   --vp-button-brand-text: #06111d;
   --vp-button-brand-hover-text: #06111d;
 
+  --vp-code-link-color: var(--p-own-strong);
   --vp-code-bg: rgba(232, 238, 247, 0.08);
   --vp-code-block-bg: #0d1729;
 }
