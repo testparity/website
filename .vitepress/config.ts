@@ -56,6 +56,7 @@ export default defineConfig({
       alt: 'TestParity',
     },
     siteTitle: false,
+    notFound: { linkLabel: 'Take me home' },
 
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
